@@ -2,6 +2,7 @@
 
 @section('content')
     @php($totalCases = array_sum($statusCounts))
+    @php($user = auth()->user())
     <div class="grid grid-2">
         <div class="card">
             <div class="hero-title">Situācijas pārskats</div>
@@ -33,6 +34,34 @@
                 @endforeach
             </div>
         </div>
+    </div>
+
+    <div class="card" style="margin-top: 1.5rem;">
+        <h3>Jūsu darbības</h3>
+        @if($user && $user->hasRole(\App\Models\User::ROLE_ADMIN))
+            <p class="muted">Pārvaldiet lietotājus un konfigurāciju.</p>
+            <div class="list">
+                <a class="button-link" href="{{ route('admin.users.index') }}">Pārvaldīt lietotājus</a>
+                <a class="button-link ghost" href="{{ route('cases.index') }}">Lietu reģistrs</a>
+            </div>
+        @elseif($user && $user->hasRole(\App\Models\User::ROLE_INSPECTOR))
+            <p class="muted">Jūsu pārbaudes un kravas ievade.</p>
+            <div class="list">
+                <a class="button-link" href="{{ route('cases.index', ['status' => 'in_inspection']) }}">Pārbaudes rindā</a>
+                <a class="button-link ghost" href="{{ route('cases.index') }}">Atvērt lietas</a>
+            </div>
+        @elseif($user && $user->hasRole(\App\Models\User::ROLE_ANALYST))
+            <p class="muted">Augsta riska lietu analīze.</p>
+            <div class="list">
+                <a class="button-link secondary" href="{{ route('cases.index', ['risk' => 'high']) }}">Augsta riska lietas</a>
+                <a class="button-link ghost" href="{{ route('dashboard', ['risk' => 'high']) }}">Filtrēt paneli</a>
+            </div>
+        @elseif($user && $user->hasRole(\App\Models\User::ROLE_BROKER))
+            <p class="muted">Dokumentu iesniegšana un statusa pārskats.</p>
+            <div class="list">
+                <a class="button-link" href="{{ route('cases.index') }}">Iesniegt dokumentus</a>
+            </div>
+        @endif
     </div>
 
     <div class="card" style="margin-top: 1.5rem;">

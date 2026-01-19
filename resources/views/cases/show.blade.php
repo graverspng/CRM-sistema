@@ -1,6 +1,7 @@
 @extends('layouts.app', ['title' => 'Lieta'])
 
 @section('content')
+    @php($user = auth()->user())
     <div class="card">
         <div class="hero-title">{{ $case->external_ref ?? $case->id }}</div>
         <p class="muted">Statuss: <strong>{{ $case->status }}</strong> · Risks: <span class="tag {{ $case->risk_level }}">{{ $case->risk_level }}</span> · Score: {{ $case->risk_score }}</p>
@@ -17,6 +18,12 @@
                     @endforeach
                 </div>
             </div>
+        @endif
+        @if($user && $user->hasRole([\App\Models\User::ROLE_ANALYST, \App\Models\User::ROLE_ADMIN]))
+            <form method="POST" action="{{ route('cases.risk', $case) }}" style="margin-top: 0.8rem;">
+                @csrf
+                <button type="submit" class="ghost">Pārrēķināt risku</button>
+            </form>
         @endif
     </div>
 
@@ -126,7 +133,7 @@
                     @endforelse
                 </tbody>
             </table>
-            @can('manage-cases')
+            @if($user && $user->hasRole([\App\Models\User::ROLE_INSPECTOR, \App\Models\User::ROLE_ADMIN]))
                 <form method="POST" action="{{ route('cases.cargo.store', $case) }}" class="list" style="margin-top: 1rem;">
                     @csrf
                     <div>
@@ -169,7 +176,9 @@
                     </div>
                     <button type="submit">Pievienot kravu</button>
                 </form>
-            @endcan
+            @elseif($user && $user->hasRole(\App\Models\User::ROLE_ANALYST))
+                <p class="muted" style="margin-top: 1rem;">Kravas ievadi veic inspektors.</p>
+            @endif
         </div>
 
         <div class="card">
@@ -183,7 +192,7 @@
                         @if($inspection->decision)
                             <div class="muted">Lēmums: {{ $inspection->decision }} · {{ $inspection->decision_reason }}</div>
                         @endif
-                        @can('manage-inspections')
+                        @if($user && $user->hasRole([\App\Models\User::ROLE_INSPECTOR, \App\Models\User::ROLE_ADMIN]))
                             @if(!$inspection->decision)
                                 <form method="POST" action="{{ route('inspections.decision', $inspection) }}" class="list" style="margin-top: 0.5rem;">
                                     @csrf
@@ -204,7 +213,7 @@
                                     <button type="submit" class="ghost">Saglabāt lēmumu</button>
                                 </form>
                             @endif
-                        @endcan
+                        @endif
                     </div>
                 @empty
                     <p class="muted">Nav pārbaudes uzdevumu.</p>

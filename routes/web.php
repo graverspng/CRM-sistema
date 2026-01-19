@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\CaseController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DocumentController;
@@ -28,8 +29,11 @@ Route::middleware(['auth'])->group(function () {
         ->middleware('role:inspector,analyst,admin')
         ->name('cases.status');
     Route::post('/cases/{case}/cargo', [CaseController::class, 'storeCargoItem'])
-        ->middleware('role:inspector,analyst,admin')
+        ->middleware('role:inspector,admin')
         ->name('cases.cargo.store');
+    Route::post('/cases/{case}/risk', [CaseController::class, 'recalculateRisk'])
+        ->middleware('role:analyst,admin')
+        ->name('cases.risk');
     Route::post('/cases/{case}/assign', [CaseController::class, 'assign'])
         ->middleware('role:admin')
         ->name('cases.assign');
@@ -47,4 +51,9 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/cases/{case}/documents', [DocumentController::class, 'store'])
         ->middleware(['signed', 'role:broker,inspector,analyst,admin'])
         ->name('documents.store');
+});
+
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
+    Route::post('/users/{user}', [AdminUserController::class, 'update'])->name('users.update');
 });

@@ -121,4 +121,11 @@ class CaseController extends Controller
 
         return back()->with('status', 'Assignment updated.');
     }
+
+    public function recalculateRisk(Request $request, CaseModel $case, CaseWorkflowService $workflow)
+    {
+        $workflow->applyRisk($case);
+
+        return back()->with('status', 'Risks pārrēķināts.');
+    }
 }

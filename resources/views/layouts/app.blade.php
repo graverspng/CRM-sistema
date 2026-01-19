@@ -201,6 +201,28 @@
             border: 1px solid var(--outline);
         }
 
+        .button-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.55rem 1rem;
+            border-radius: 999px;
+            background: var(--accent-strong);
+            color: #fff;
+            font-weight: 600;
+            border: 1px solid transparent;
+        }
+
+        .button-link.secondary {
+            background: var(--accent-cool);
+        }
+
+        .button-link.ghost {
+            background: transparent;
+            color: var(--accent-strong);
+            border-color: var(--outline);
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
@@ -318,8 +340,12 @@
             <nav>
                 <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">Panelis</a>
                 <a href="{{ route('cases.index') }}" class="{{ request()->routeIs('cases.*') ? 'active' : '' }}">Lietu reģistrs</a>
+                @can('manage-users')
+                    <a href="{{ route('admin.users.index') }}" class="{{ request()->routeIs('admin.users.*') ? 'active' : '' }}">Lietotāji</a>
+                @endcan
                 @auth
                     <span class="muted">{{ auth()->user()->full_name }}</span>
+                    <span class="tag">{{ auth()->user()->role }}</span>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="ghost">Iziet</button>
