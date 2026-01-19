@@ -1,0 +1,103 @@
+{
+    "spec_version": "1.0",
+    "exported_at": "2025-11-07T12:00:00Z",
+    "total": {
+        "vehicles": 1,
+        "parties": 2,
+        "users": 1,
+        "cases": 1,
+        "inspections": 1,
+        "documents": 1
+    },
+    "vehicles": [
+        {
+            "id": "veh-000001",
+            "plate_no": "QAH276",
+            "country": "RU",
+            "make": "Volvo",
+            "model": "Actros",
+            "vin": "PBHSAHXTHV3A3ZMF8"
+        }
+    ],
+    "parties": [
+        {
+            "id": "pty-000001",
+            "type": "person",
+            "name": "SIA Export1",
+            "reg_code": "40100000000",
+            "vat": "LV40100000000",
+            "country": "EE",
+            "email": "info1@example.com",
+            "phone": "+37123718200"
+        },
+        {
+            "id": "pty-000002",
+            "type": "company",
+            "name": "Global Logistics",
+            "reg_code": "50100000000",
+            "vat": "EE50100000000",
+            "country": "EE",
+            "email": "logistics@example.com",
+            "phone": "+3725555555"
+        }
+    ],
+    "users": [
+        {
+            "id": "usr-000001",
+            "username": "user1",
+            "full_name": "Agnese Siliņš",
+            "role": "analyst",
+            "active": true
+        }
+    ],
+    "cases": [
+        {
+            "id": "case-000001",
+            "external_ref": "CM-2025-000001",
+            "status": "released",
+            "priority": "normal",
+            "arrival_ts": "2025-11-06T01:00:00Z",
+            "checkpoint_id": "VRS-CP-01",
+            "origin_country": "BY",
+            "destination_country": "SE",
+            "risk_flags": [
+                "VALUE_ANOMALY"
+            ],
+            "declarant_id": "pty-000001",
+            "consignee_id": "pty-000002",
+            "vehicle_id": "veh-000001",
+            "assigned_to": "usr-000001"
+        }
+    ],
+    "inspections": [
+        {
+            "id": "insp-000006",
+            "case_id": "case-000001",
+            "type": "xray",
+            "requested_by": "risk-engine",
+            "start_ts": "2025-11-04T18:00:00Z",
+            "location": "RIX-CP-01 | Box 1",
+            "checks": [
+                {
+                    "name": "Dokumentu pārbaude",
+                    "result": "pending"
+                },
+                {
+                    "name": "Rendgena skenēšana",
+                    "result": "finding"
+                }
+            ]
+        }
+    ],
+    "documents": [
+        {
+            "id": "doc-000001",
+            "case_id": "case-000001",
+            "filename": "doc_1.pdf",
+            "mime_type": "application/pdf",
+            "category": "coo",
+            "pages": 9,
+            "uploaded_by": "usr-000001"
+        }
+    ]
+}
